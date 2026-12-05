@@ -4718,7 +4718,8 @@ var SazamiSelect = @component(selectConfig) class extends SazamiComponent {
 		const sig = this._valueSignal;
 		const self = this;
 		const dispose = effect(() => {
-			self._value = sig.get();
+			const val = sig.get();
+			self._value = val;
 			self._updateDisplay();
 			self._updateSelectedState();
 		});
@@ -7391,7 +7392,8 @@ var require_satori = /* @__PURE__ */ __commonJSMin(((exports) => {
 		samplingRate: .1,
 		strategy: "sample",
 		bufferSize: 100
-	}, I = {
+	};
+	var I = {
 		enabled: !1,
 		windowMs: 5e3,
 		fields: [
@@ -7400,12 +7402,14 @@ var require_satori = /* @__PURE__ */ __commonJSMin(((exports) => {
 			"level"
 		],
 		maxCacheSize: 1e3
-	}, C = {
+	};
+	var C = {
 		enabled: !1,
 		failureThreshold: 5,
 		resetTimeout: 3e4,
 		successThreshold: 3
-	}, y = {
+	};
+	var y = {
 		enableCallsite: !0,
 		enableEnvInfo: !0,
 		enableStateSnapshot: !1,
@@ -7710,7 +7714,8 @@ var require_satori = /* @__PURE__ */ __commonJSMin(((exports) => {
 			};
 		}
 	};
-	var g = new pe(), j = /* @__PURE__ */ new Map();
+	var g = new pe();
+	var j = /* @__PURE__ */ new Map();
 	function _(s, e) {
 		return g.getCausalLink(s, e);
 	}
